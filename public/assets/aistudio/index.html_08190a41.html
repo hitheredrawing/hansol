@@ -1,0 +1,2438 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HANSOL — HANBYEOL & Berrysoom</title>
+
+  <!-- Fonts: Pretendard + Plus Jakarta Sans + Cormorant Garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+
+  <style>
+    :root {
+      /* Global Pastel Cream Base */
+      --bg-base: #FCFBF9;
+      --text-main: #2E2B29;
+      --text-soft: #7C7670;
+      --text-light: #A9A29B;
+      --line-hair: #EAE5DF;
+
+      /* Section 01: HANSOL (Pastel Sage & Warm Cream) */
+      --hs-bg: #F6F8F4;
+      --hs-tint: #EDF1EA;
+      --hs-accent: #6F826A;
+
+      /* Section 02: HANBYEOL (Pastel Apricot / Sunset & Soft Sky) */
+      --hb-bg: #FFF9F4;
+      --hb-peach: #FDEFE5;
+      --hb-sky: #EEF5FA;
+      --hb-accent: #D47E58;
+      --hb-sky-text: #5E7D96;
+
+      /* Section 03: Berrysoom (Pastel Rose Pink & Cream Peach) */
+      --bs-bg: #FDF7F8;
+      --bs-rose: #FAECEE;
+      --bs-peach: #FDF3EC;
+      --bs-accent: #BD727D;
+
+      --font-kr: 'Pretendard', 'Plus Jakarta Sans', sans-serif;
+      --font-en: 'Plus Jakarta Sans', 'Pretendard', sans-serif;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+
+      --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+      --max-w: 1240px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      box-shadow: none;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: var(--font-kr);
+      font-weight: 400;
+      line-height: 1.78;
+      letter-spacing: -0.015em;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      overflow-x: clip;
+    }
+
+    h1, h2, h3, h4, h5, h6, p, span, a, button, li, label, strong, em, div {
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    input {
+      font-family: inherit;
+      word-break: normal;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; background: none; border: none; color: inherit; cursor: pointer; }
+    img { display: block; max-width: 100%; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    @media (max-width: 860px) {
+      .container { padding: 0 22px; }
+    }
+
+    .serif {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      letter-spacing: 0.01em;
+    }
+
+    .eyebrow {
+      font-family: var(--font-en);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      display: block;
+    }
+
+    [id] {
+      scroll-margin-top: 96px;
+    }
+
+    /* -----------------------------------------------------------
+       1. Clean Pastel Sticky Header
+    ----------------------------------------------------------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background-color: rgba(252, 251, 249, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line-hair);
+    }
+
+    .header-inner {
+      min-height: 72px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-slot-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      justify-self: start;
+      flex-wrap: wrap;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .header-logo-img {
+      width: auto;
+      height: auto;
+      max-height: 30px;
+      max-width: 170px;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
+    .footer-logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-logo-img {
+      width: auto;
+      height: auto;
+      max-height: 32px;
+      max-width: 190px;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
+    /* Empty Logo Placeholder */
+    .logo-empty-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border: 1px dashed #D5DDD2;
+      background-color: var(--hs-bg);
+      color: var(--text-soft);
+      font-size: 0.76rem;
+      line-height: 1.35;
+      height: auto;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .logo-empty-box:hover {
+      border-color: var(--hs-accent);
+      color: var(--text-main);
+    }
+
+    .logo-empty-box .logo-empty-en {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      letter-spacing: 0.1em;
+      color: var(--text-main);
+    }
+
+    .logo-empty-box .logo-empty-sub {
+      font-size: 0.7rem;
+      color: var(--text-light);
+    }
+
+    .logo-edit-actions {
+      display: none;
+      align-items: center;
+      gap: 5px;
+    }
+
+    body.is-editing .logo-edit-actions {
+      display: inline-flex;
+    }
+
+    .btn-logo-chip {
+      padding: 5px 10px;
+      background-color: #FFFFFF;
+      border: 1px solid var(--line-hair);
+      color: var(--text-main);
+      font-size: 0.72rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .btn-logo-chip:hover {
+      border-color: var(--text-soft);
+    }
+
+    @media (max-width: 520px) {
+      .header-logo-img {
+        max-height: 24px;
+        max-width: 135px;
+      }
+      .footer-logo-img {
+        max-height: 28px;
+        max-width: 160px;
+      }
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-item {
+      font-size: 0.84rem;
+      font-weight: 400;
+      color: var(--text-soft);
+      padding: 6px 0;
+      position: relative;
+      transition: color 0.25s ease;
+    }
+
+    .nav-item .nav-num {
+      font-family: var(--font-en);
+      font-size: 0.72rem;
+      margin-right: 5px;
+      color: var(--text-light);
+    }
+
+    .nav-item::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--text-main);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.3s var(--ease-soft);
+    }
+
+    .nav-item:hover,
+    .nav-item.active {
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .nav-item.active::after {
+      transform: scaleX(1);
+    }
+
+    .header-right {
+      justify-self: end;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-edit-quiet {
+      font-size: 0.76rem;
+      font-weight: 400;
+      color: var(--text-soft);
+      padding: 7px 14px;
+      border: 1px solid var(--line-hair);
+      background-color: var(--bg-base);
+      transition: all 0.25s ease;
+    }
+
+    .btn-edit-quiet:hover {
+      border-color: var(--text-soft);
+      color: var(--text-main);
+    }
+
+    body.is-editing .btn-edit-quiet {
+      background-color: var(--hs-tint);
+      border-color: var(--hs-accent);
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    /* Quiet Pastel Edit Helper Bar */
+    .edit-ribbon {
+      display: none;
+      background-color: #F6F3EE;
+      border-top: 1px solid var(--line-hair);
+      padding: 10px 0;
+      font-size: 0.78rem;
+      color: var(--text-soft);
+    }
+
+    body.is-editing .edit-ribbon {
+      display: block;
+    }
+
+    .edit-ribbon-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .edit-ribbon-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-export-quiet {
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--text-main);
+      padding: 5px 12px;
+      border: 1px solid var(--hs-accent);
+      background-color: var(--hs-tint);
+      transition: background-color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-export-quiet:hover {
+      background-color: #E2EAE0;
+    }
+
+    .btn-reset-quiet {
+      font-size: 0.74rem;
+      color: var(--text-soft);
+      border-bottom: 1px solid var(--text-light);
+      padding-bottom: 1px;
+    }
+
+    .btn-reset-quiet:hover {
+      color: var(--text-main);
+      border-color: var(--text-main);
+    }
+
+    @media (max-width: 860px) {
+      .header-inner {
+        padding: 12px 0;
+        grid-template-columns: 1fr auto;
+      }
+      .main-nav {
+        grid-column: 1 / -1;
+        order: 3;
+        justify-content: space-between;
+        gap: 8px;
+        border-top: 1px solid var(--line-hair);
+        padding-top: 12px;
+      }
+      .nav-item { font-size: 0.76rem; }
+    }
+
+    /* -----------------------------------------------------------
+       2. Clean Pastel Image Slot
+    ----------------------------------------------------------- */
+    .media-slot {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: auto;
+      min-height: 220px;
+      flex-shrink: 0;
+      overflow: hidden;
+      background-color: #F7F4EF;
+    }
+
+    .media-slot img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.9s var(--ease-soft);
+    }
+
+    .media-slot:hover img {
+      transform: scale(1.02);
+    }
+
+    /* Serene Pastel Empty Frame */
+    .slot-empty {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 28px 20px;
+      text-align: center;
+      border: 1px dashed #DFD8CF;
+      color: var(--text-soft);
+      cursor: pointer;
+      transition: background-color 0.25s ease;
+    }
+
+    .slot-empty.tone-sage { background-color: var(--hs-bg); border-color: #D5DDD2; }
+    .slot-empty.tone-apricot { background-color: var(--hb-peach); border-color: #EBD4C4; }
+    .slot-empty.tone-rose { background-color: var(--bs-rose); border-color: #EAD2D6; }
+
+    .slot-empty:hover { opacity: 0.92; }
+
+    .slot-empty .empty-tag {
+      font-family: var(--font-en);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      line-height: 1.4;
+    }
+
+    .slot-empty .empty-label {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    .slot-empty .empty-hint {
+      font-size: 0.74rem;
+      color: var(--text-soft);
+      line-height: 1.45;
+    }
+
+    /* Quiet Floating Pastel Edit Controls */
+    .slot-edit-actions {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      z-index: 6;
+      display: none;
+      gap: 6px;
+    }
+
+    body.is-editing .slot-edit-actions {
+      display: flex;
+    }
+
+    .btn-upload-chip {
+      padding: 7px 14px;
+      background-color: rgba(252, 251, 249, 0.95);
+      border: 1px solid var(--line-hair);
+      color: var(--text-main);
+      font-size: 0.74rem;
+      font-weight: 500;
+    }
+
+    .btn-upload-chip:hover {
+      background-color: #FFFFFF;
+      border-color: var(--text-soft);
+    }
+
+    .btn-remove-chip {
+      padding: 7px 11px;
+      background-color: rgba(252, 251, 249, 0.95);
+      border: 1px solid var(--line-hair);
+      color: var(--text-soft);
+      font-size: 0.74rem;
+    }
+
+    /* -----------------------------------------------------------
+       3. SECTION 01: HANSOL Corporate Story
+    ----------------------------------------------------------- */
+    .section-hansol {
+      padding: 112px 0 132px;
+      background-color: var(--bg-base);
+      border-bottom: 1px solid var(--line-hair);
+    }
+
+    .hansol-top-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: 56px;
+      align-items: end;
+      margin-bottom: 72px;
+    }
+
+    .hansol-headline {
+      font-family: var(--font-kr);
+      font-size: clamp(1.8rem, 2.85vw, 2.55rem);
+      font-weight: 400;
+      line-height: 1.38;
+      letter-spacing: -0.02em;
+      margin-top: 16px;
+      color: var(--text-main);
+    }
+
+    .hansol-headline em {
+      font-style: normal;
+      color: var(--hs-accent);
+      font-weight: 500;
+    }
+
+    .hansol-intro-copy {
+      font-size: 0.95rem;
+      color: var(--text-soft);
+      line-height: 1.9;
+    }
+
+    .hansol-visual-band {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: 36px;
+      margin-bottom: 64px;
+      align-items: start;
+    }
+
+    .hs-story-frame {
+      aspect-ratio: 16 / 10;
+    }
+
+    .hs-philosophy-card {
+      background-color: var(--hs-bg);
+      border: 1px solid #E3EAE0;
+      padding: 40px 36px;
+      height: auto;
+      max-height: none;
+      overflow: visible;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 22px;
+    }
+
+    .hs-philosophy-card h3 {
+      font-size: 1.12rem;
+      font-weight: 500;
+      line-height: 1.45;
+      margin: 10px 0 14px;
+      color: var(--text-main);
+    }
+
+    .hs-philosophy-card p {
+      font-size: 0.88rem;
+      color: var(--text-soft);
+      line-height: 1.82;
+    }
+
+    .hs-bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hs-bullet-list li {
+      font-size: 0.87rem;
+      color: var(--text-soft);
+      line-height: 1.75;
+    }
+
+    .hs-bullet-list li strong {
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .hs-milestone-block {
+      padding-top: 20px;
+      border-top: 1px solid #DFE6DC;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dual-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+    }
+
+    .summary-card {
+      padding: 42px 38px;
+      border: 1px solid var(--line-hair);
+      height: auto;
+      max-height: none;
+      overflow: visible;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .summary-card.card-hb {
+      background-color: var(--hb-bg);
+      border-color: #F2DFD1;
+    }
+
+    .summary-card.card-bs {
+      background-color: var(--bs-bg);
+      border-color: #F0DCE0;
+    }
+
+    .summary-card h4 {
+      font-family: var(--font-serif);
+      font-size: 1.78rem;
+      font-weight: 400;
+      line-height: 1.25;
+      margin: 12px 0 8px;
+    }
+
+    .summary-card .sub-kr {
+      font-size: 0.86rem;
+      color: var(--text-soft);
+      margin-bottom: 14px;
+    }
+
+    .summary-card p {
+      font-size: 0.88rem;
+      color: var(--text-soft);
+      line-height: 1.82;
+    }
+
+    .text-jump-link {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-main);
+      border-bottom: 1px solid var(--line-hair);
+      padding-bottom: 3px;
+      align-self: flex-start;
+      transition: border-color 0.25s;
+    }
+
+    .text-jump-link:hover { border-color: var(--text-main); }
+
+    @media (max-width: 980px) {
+      .section-hansol { padding: 76px 0 92px; }
+      .hansol-top-grid, .hansol-visual-band, .dual-summary-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .hs-philosophy-card, .summary-card {
+        padding: 34px 26px;
+      }
+    }
+
+    /* -----------------------------------------------------------
+       4. SECTION 02: HANBYEOL (Pastel Apricot / Sunset + Soft Sky)
+    ----------------------------------------------------------- */
+    .section-hanbyeol {
+      padding: 124px 0 136px;
+      background-color: var(--hb-bg);
+      border-bottom: 1px solid var(--line-hair);
+    }
+
+    .hb-hero-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 64px;
+      align-items: center;
+      margin-bottom: 96px;
+    }
+
+    .hb-pill-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .pastel-tag {
+      font-family: var(--font-en);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      display: inline-block;
+    }
+
+    .tag-apricot {
+      background-color: var(--hb-peach);
+      color: var(--hb-accent);
+    }
+
+    .tag-sky {
+      background-color: var(--hb-sky);
+      color: var(--hb-sky-text);
+    }
+
+    .tag-rose {
+      background-color: var(--bs-rose);
+      color: var(--bs-accent);
+    }
+
+    .hb-main-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 4.1vw, 3.7rem);
+      font-weight: 400;
+      line-height: 1.12;
+      color: var(--text-main);
+      margin-bottom: 18px;
+    }
+
+    .hb-main-title em {
+      font-style: italic;
+      color: var(--hb-accent);
+    }
+
+    .hb-kr-quote {
+      font-size: 1.15rem;
+      font-weight: 500;
+      line-height: 1.5;
+      color: var(--text-main);
+      margin-bottom: 14px;
+    }
+
+    .hb-kr-desc {
+      font-size: 0.94rem;
+      color: var(--text-soft);
+      max-width: 470px;
+      line-height: 1.88;
+      margin-bottom: 34px;
+    }
+
+    .hb-hero-frame {
+      aspect-ratio: 4 / 4.5;
+    }
+
+    /* 3 Story Pillars */
+    .hb-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+      margin-bottom: 52px;
+    }
+
+    .hb-pillar-card {
+      background-color: #FFFFFF;
+      border: 1px solid #F1E2D7;
+      padding: 40px 32px;
+      height: auto;
+      max-height: none;
+      overflow: visible;
+      min-width: 0;
+    }
+
+    .hb-pillar-card.sky-tint {
+      background-color: var(--hb-sky);
+      border-color: #DCE8F2;
+    }
+
+    .hb-pillar-num {
+      font-family: var(--font-en);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: var(--hb-accent);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .hb-pillar-card.sky-tint .hb-pillar-num {
+      color: var(--hb-sky-text);
+    }
+
+    .hb-pillar-en {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 400;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .hb-pillar-sub {
+      font-family: var(--font-en);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 18px;
+      display: block;
+      line-height: 1.5;
+    }
+
+    .hb-pillar-text {
+      font-size: 0.88rem;
+      color: var(--text-soft);
+      line-height: 1.85;
+    }
+
+    .hb-lifestyle-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 28px;
+      margin-bottom: 96px;
+      align-items: start;
+    }
+
+    .hb-life-1 { aspect-ratio: 16 / 10; }
+    .hb-life-2 { aspect-ratio: 16 / 12; }
+
+    /* HANBYEOL Main Product Box — 3:4 Vertical Product Frame */
+    .hb-product-box {
+      background-color: #FFFFFF;
+      border: 1px solid #F1E2D7;
+      padding: 56px 48px;
+      height: auto;
+      max-height: none;
+      overflow: visible;
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 56px;
+      align-items: center;
+    }
+
+    .hb-product-photo {
+      aspect-ratio: 3 / 4;
+    }
+
+    @media (max-width: 1024px) {
+      .hb-pillars {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .section-hanbyeol { padding: 84px 0 96px; }
+      .hb-hero-grid, .hb-lifestyle-grid, .hb-product-box {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      .hb-product-box { padding: 34px 24px; }
+      .hb-pillar-card { padding: 34px 26px; }
+    }
+
+    /* -----------------------------------------------------------
+       5. SECTION 03: BERRYSOOM (Pastel Rose Pink & Cream Peach)
+    ----------------------------------------------------------- */
+    .section-berrysoom {
+      padding: 124px 0 136px;
+      background-color: var(--bs-bg);
+      border-bottom: 1px solid var(--line-hair);
+    }
+
+    .bs-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 64px;
+      align-items: center;
+      margin-bottom: 104px;
+    }
+
+    .bs-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 4.1vw, 3.6rem);
+      font-weight: 400;
+      line-height: 1.15;
+      margin: 18px 0 22px;
+    }
+
+    .bs-title em {
+      font-style: italic;
+      color: var(--bs-accent);
+    }
+
+    .bs-hero-frame {
+      aspect-ratio: 3 / 3.5;
+    }
+
+    /* Verbatim Brand History */
+    .bs-story-wrap {
+      background-color: var(--bs-peach);
+      border: 1px solid #F1E1D6;
+      padding: 64px 56px;
+      height: auto;
+      max-height: none;
+      overflow: visible;
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 56px;
+      align-items: center;
+      margin-bottom: 104px;
+    }
+
+    .bs-story-frame {
+      aspect-ratio: 4 / 4.7;
+    }
+
+    .bs-story-heading {
+      font-family: var(--font-kr);
+      font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+      font-weight: 400;
+      line-height: 1.42;
+      margin: 14px 0 28px;
+      color: var(--text-main);
+    }
+
+    .bs-story-body p {
+      font-size: 0.94rem;
+      color: var(--text-main);
+      line-height: 1.94;
+      margin-bottom: 18px;
+    }
+
+    .bs-story-body p:last-child {
+      margin-bottom: 0;
+      color: var(--text-soft);
+    }
+
+    /* Main Spotlight: SUN Shield — 3:4 Vertical Product Frame */
+    .bs-spotlight {
+      background-color: #FFFFFF;
+      border: 1px solid #F0DCE0;
+      padding: 56px 48px;
+      height: auto;
+      max-height: none;
+      overflow: visible;
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 56px;
+      align-items: center;
+      margin-bottom: 100px;
+    }
+
+    .bs-spotlight-photo {
+      aspect-ratio: 3 / 4;
+    }
+
+    /* 4-Item Lineup Grid — Spacious 2-Column Editorial Layout */
+    .bs-lineup-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+
+    .bs-4grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 44px 36px;
+      margin-bottom: 112px;
+    }
+
+    @media (max-width: 920px) {
+      .section-berrysoom { padding: 84px 0 96px; }
+      .bs-hero-grid, .bs-story-wrap, .bs-spotlight {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      .bs-story-wrap, .bs-spotlight { padding: 34px 24px; }
+    }
+
+    @media (max-width: 760px) {
+      .bs-4grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+        margin-bottom: 84px;
+      }
+    }
+
+    /* Group / Set Showcase */
+    .bs-set-card {
+      background-color: var(--bs-rose);
+      border: 1px solid #EED8DC;
+      padding: 68px 48px;
+      height: auto;
+      max-height: none;
+      overflow: visible;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 44px;
+    }
+
+    .bs-set-header {
+      width: 100%;
+      max-width: 680px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .bs-set-frame {
+      width: 100%;
+      max-width: 900px;
+      aspect-ratio: 16 / 9.5;
+      min-height: 240px;
+    }
+
+    .bs-set-footer {
+      width: 100%;
+      max-width: 560px;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .bs-set-card {
+        padding: 40px 22px;
+        gap: 30px;
+      }
+    }
+
+    /* -----------------------------------------------------------
+       6. Shared Clean Product Card & Pastel Buttons (3:4 Vertical Product Media)
+    ----------------------------------------------------------- */
+    .product-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      height: auto;
+      max-height: none;
+      overflow: visible;
+      background-color: #FFFFFF;
+      border: 1px solid var(--line-hair);
+      padding: 32px;
+      transition: border-color 0.25s ease;
+    }
+
+    .product-card:hover {
+      border-color: #D7CFC6;
+    }
+
+    .product-card-media {
+      aspect-ratio: 3 / 4;
+      margin-bottom: 24px;
+    }
+
+    .product-card-step {
+      font-family: var(--font-en);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .product-card-en {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 400;
+      line-height: 1.28;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .product-card-kr {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      margin-bottom: 12px;
+    }
+
+    .product-card-desc {
+      font-size: 0.87rem;
+      color: var(--text-soft);
+      line-height: 1.78;
+      margin-bottom: 22px;
+      flex: 1;
+    }
+
+    .product-card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px 0;
+      border-top: 1px solid var(--line-hair);
+      margin-bottom: 16px;
+      font-size: 0.86rem;
+    }
+
+    .product-card-meta .vol {
+      font-family: var(--font-en);
+      font-size: 0.76rem;
+      color: var(--text-light);
+    }
+
+    .product-card-meta .price {
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .product-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-soft-outline {
+      flex: 1 1 120px;
+      padding: 12px 14px;
+      border: 1px solid var(--line-hair);
+      background-color: var(--bg-base);
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .btn-soft-outline:hover {
+      border-color: var(--text-soft);
+      color: var(--text-main);
+    }
+
+    .btn-buy-pastel {
+      flex: 1 1 120px;
+      padding: 12px 14px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: background-color 0.25s ease;
+    }
+
+    .btn-buy-hb {
+      background-color: var(--hb-peach);
+      border: 1px solid #ECCFC0;
+      color: #A6522F;
+    }
+
+    .btn-buy-hb:hover {
+      background-color: #FADFD0;
+    }
+
+    .btn-buy-bs {
+      background-color: var(--bs-rose);
+      border: 1px solid #E9CAD0;
+      color: #934A55;
+    }
+
+    .btn-buy-bs:hover {
+      background-color: #F6DDE1;
+    }
+
+    .btn-buy-large {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 30px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      transition: background-color 0.25s ease;
+    }
+
+    /* Spec Table */
+    .spec-list {
+      margin: 24px 0 28px;
+      border-top: 1px solid var(--line-hair);
+    }
+
+    .spec-item {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr);
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line-hair);
+      font-size: 0.86rem;
+    }
+
+    .spec-item span {
+      font-family: var(--font-en);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-light);
+    }
+
+    @media (max-width: 520px) {
+      .spec-item {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+      .product-card {
+        padding: 24px 20px;
+      }
+    }
+
+    /* Quiet Inline URL Editor */
+    .quiet-url-editor {
+      display: none;
+      margin-top: 16px;
+      padding: 12px;
+      background-color: #FAF8F5;
+      border: 1px dashed #DCD4CA;
+      text-align: left;
+    }
+
+    body.is-editing .quiet-url-editor {
+      display: block;
+    }
+
+    .quiet-url-editor label {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-soft);
+      margin-bottom: 6px;
+    }
+
+    .quiet-url-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .quiet-url-row input {
+      flex: 1;
+      min-width: 0;
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      border: 1px solid var(--line-hair);
+      background-color: #FFFFFF;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .quiet-url-row button {
+      padding: 8px 14px;
+      border: 1px solid var(--line-hair);
+      background-color: var(--hs-tint);
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    /* -----------------------------------------------------------
+       7. Soft Pastel Slide-Over Detail Drawer (3:4 Vertical Photo)
+    ----------------------------------------------------------- */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(70, 64, 58, 0.18);
+      backdrop-filter: blur(2px);
+      z-index: 1100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .detail-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      max-width: 500px;
+      height: 100dvh;
+      background-color: var(--bg-base);
+      border-left: 1px solid var(--line-hair);
+      z-index: 1150;
+      transform: translateX(100%);
+      transition: transform 0.42s var(--ease-soft);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .detail-drawer.open { transform: translateX(0); }
+
+    .drawer-head {
+      padding: 20px 28px;
+      border-bottom: 1px solid var(--line-hair);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 28px;
+    }
+
+    .drawer-photo {
+      aspect-ratio: 3 / 4;
+      margin-bottom: 24px;
+    }
+
+    .drawer-card-box {
+      background-color: #F7F4F0;
+      border: 1px solid var(--line-hair);
+      padding: 20px 22px;
+      margin-bottom: 14px;
+      height: auto;
+      max-height: none;
+      overflow: visible;
+    }
+
+    .drawer-card-box h5 {
+      font-family: var(--font-en);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-bottom: 8px;
+    }
+
+    .drawer-card-box p {
+      font-size: 0.86rem;
+      color: var(--text-main);
+      line-height: 1.82;
+    }
+
+    .drawer-foot {
+      padding: 20px 28px;
+      border-top: 1px solid var(--line-hair);
+      background-color: var(--bg-base);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translate(-50%, 16px);
+      background-color: #FFFFFF;
+      border: 1px solid var(--line-hair);
+      color: var(--text-main);
+      padding: 11px 22px;
+      font-size: 0.82rem;
+      z-index: 1400;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.3s var(--ease-soft);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* -----------------------------------------------------------
+       8. Light Pastel Footer
+    ----------------------------------------------------------- */
+    .site-footer {
+      background-color: #F8F5F1;
+      padding: 80px 0 56px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+      gap: 40px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--line-hair);
+    }
+
+    .footer-col {
+      height: auto;
+      overflow: visible;
+    }
+
+    .footer-col h5 {
+      font-family: var(--font-en);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 14px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.84rem;
+      color: var(--text-soft);
+    }
+
+    .footer-links a:hover { color: var(--text-main); }
+
+    .footer-bottom {
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.75rem;
+      color: var(--text-light);
+      line-height: 1.85;
+      height: auto;
+      overflow: visible;
+    }
+
+    @media (max-width: 860px) {
+      .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hidden File Input (Supports PNG, JPG, WEBP, SVG) -->
+  <input type="file" id="hiddenFileInput" accept="image/jpeg,image/png,image/webp,image/svg+xml,.svg" style="display: none;" />
+
+  <!-- Clean Pastel Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo-slot-wrap" id="headerLogoSlot"></div>
+
+      <nav class="main-nav" aria-label="섹션 이동">
+        <a href="#hansol" class="nav-item active" data-target="hansol">
+          <span class="nav-num">01</span>한솔 기업소개
+        </a>
+        <a href="#hanbyeol" class="nav-item" data-target="hanbyeol">
+          <span class="nav-num">02</span>한별 HANBYEOL
+        </a>
+        <a href="#berrysoom" class="nav-item" data-target="berrysoom">
+          <span class="nav-num">03</span>베리숨 Berrysoom
+        </a>
+      </nav>
+
+      <div class="header-right">
+        <button class="btn-edit-quiet" id="editBtn" onclick="toggleEditMode()">수정하기</button>
+      </div>
+    </div>
+
+    <!-- Quiet Pastel Edit Bar -->
+    <div class="edit-ribbon">
+      <div class="container edit-ribbon-inner">
+        <span>로고 영역의 <strong>로고 이미지 업로드</strong> 또는 사진 영역의 <strong>사진 변경</strong> 버튼을 눌러 파일을 교체하세요.</span>
+        <div class="edit-ribbon-actions">
+          <span id="savedPhotoCount">저장된 사진 0개</span>
+          <button type="button" class="btn-export-quiet" onclick="exportCompleteHTML()">완성본 HTML 내보내기</button>
+          <button type="button" class="btn-reset-quiet" onclick="resetAllData()">초기화</button>
+          <button type="button" class="btn-reset-quiet" onclick="toggleEditMode()">완료</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =================================================================
+       01. 한솔(HANSOL) 기업 소개
+  ================================================================== -->
+  <section class="section-hansol" id="hansol">
+    <div class="container">
+      <div class="hansol-top-grid">
+        <div>
+          <span class="eyebrow" style="color: var(--hs-accent);">01 · HANSOL Corporate Story</span>
+          <h1 class="hansol-headline">
+            2009년부터 이어온 진심과 기술,<br>
+            사람을 향한 뷰티 기업 <em>한솔</em>
+          </h1>
+        </div>
+        <p class="hansol-intro-copy">
+          (주)한솔은 2009년 설립 이래 화장품 연구개발·제조 및 국내외 유통·무역을 통해 성장해 온 뷰티 기업입니다. 기술을 넘어 사람을 먼저 생각하는 따뜻한 가치로, 액티브 선케어 ‘한별’과 논산 딸기 스킨케어 ‘베리숨’ 등 각기 다른 결의 브랜드를 선보이고 있습니다.
+        </p>
+      </div>
+
+      <div class="hansol-visual-band">
+        <div class="media-slot hs-story-frame" id="slot-hs-visual"></div>
+        <div class="hs-philosophy-card">
+          <div>
+            <span class="eyebrow" style="color: var(--hs-accent);">Core Values · HANSOL</span>
+            <h3>사람·연구·상생을 잇는 한솔의 기업 철학</h3>
+            <ul class="hs-bullet-list">
+              <li>
+                <strong>사람과 공동체 중심</strong> — 기술보다 사람을 우선시하며, 일상 속 행복과 건강한 아름다움을 전합니다.
+              </li>
+              <li>
+                <strong>끊임없는 연구개발과 도전</strong> — 천연 추출물·기능성 케어부터 미래 지향적 바이오·R&amp;D까지 혁신을 멈추지 않습니다.
+              </li>
+              <li>
+                <strong>정직과 상생</strong> — 도전·윤리·인재·나눔의 가치를 바탕으로 신뢰받는 책임 경영과 지역 상생을 실천합니다.
+              </li>
+            </ul>
+          </div>
+
+          <div class="hs-milestone-block">
+            <span class="eyebrow" style="color: var(--hs-accent);">Milestones &amp; Global Reach</span>
+            <ul class="hs-bullet-list">
+              <li><strong>2009년 설립</strong> · 충남 논산 소재 화장품 제조·판매·무역 기반 구축</li>
+              <li><strong>해외 수출 확대</strong> · 동남아·중국 등 글로벌 파트너십 및 유통 네트워크 확장</li>
+              <li><strong>글로벌 라이프스타일 확장</strong> · 태국 골프채널(GOLF CHANNEL THAILAND) 공급 계약 및 골프 연계 프로모션 전개</li>
+              <li><strong>지역 가치 × K-뷰티</strong> · 지역 농산물의 가치를 뷰티로 확장하며 K-뷰티의 새로운 가능성 제안</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="dual-summary-grid">
+        <div class="summary-card card-hb">
+          <div>
+            <span class="pastel-tag tag-apricot">Brand 01 · Active Sun Care</span>
+            <h4>HANBYEOL · 한별</h4>
+            <div class="sub-kr">대표 제품: 스포츠 파워 월드선 (SPF50+ PA++++)</div>
+            <p>
+              “Own the sun. Own your life.” 골프·스포츠와 아웃도어 라이프스타일까지 확장된 한솔의 글로벌 R&amp;D 역량이 담긴 에너제틱 선케어 브랜드.
+            </p>
+          </div>
+          <a href="#hanbyeol" class="text-jump-link">02 한별 브랜드 자세히 보기 ↓</a>
+        </div>
+
+        <div class="summary-card card-bs">
+          <div>
+            <span class="pastel-tag tag-rose">Brand 02 · Nonsan Strawberry Skincare</span>
+            <h4>Berrysoom · 베리숨</h4>
+            <div class="sub-kr">대표 제품: 선쉴드 선크림 외 논산딸기 300ppm 4종</div>
+            <p>
+              “논산의 딸기, 세계의 아름다움이 되다.” 충남 논산의 기반 위에서 지역 농산물의 가치를 K-뷰티의 새로운 가능성으로 풀어낸 스킨케어 브랜드.
+            </p>
+          </div>
+          <a href="#berrysoom" class="text-jump-link">03 베리숨 브랜드 자세히 보기 ↓</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       02. 한별(HANBYEOL) — 스포츠 파워 월드선
+  ================================================================== -->
+  <section class="section-hanbyeol" id="hanbyeol">
+    <div class="container">
+      <!-- HANBYEOL Hero -->
+      <div class="hb-hero-grid">
+        <div>
+          <div class="hb-pill-row">
+            <span class="pastel-tag tag-apricot">02 · HANBYEOL</span>
+            <span class="pastel-tag tag-sky">BUILT FOR EVERY MOVE</span>
+          </div>
+
+          <h2 class="hb-main-title">
+            Own the <em>sun.</em><br>
+            Own your life.
+          </h2>
+          <p class="hb-kr-quote">“인생은 그늘에서만 빛나지 않으니까.”</p>
+          <p class="hb-kr-desc">
+            태양 아래, 더 나답게 빛나는 순간. 일상에서 스포츠까지.<br>
+            당신이 사랑하는 모든 순간을 위한 한별의 액티브 선케어.
+          </p>
+
+          <a href="#hb-flagship" class="btn-buy-large btn-buy-hb">
+            스포츠 파워 월드선 살펴보기 ↓
+          </a>
+        </div>
+
+        <div class="media-slot hb-hero-frame" id="slot-hb-hero"></div>
+      </div>
+
+      <!-- 3 Core Pillars -->
+      <div class="hb-pillars">
+        <div class="hb-pillar-card">
+          <span class="hb-pillar-num">01 / SHINE</span>
+          <h3 class="hb-pillar-en">We were born to shine.</h3>
+          <span class="hb-pillar-sub">KEEP SHINING. KEEP MOVING.</span>
+          <p class="hb-pillar-text">
+            피부를 넘어 당신이 사랑하는 삶의 모든 순간을 지키고자 하는 한별의 마음. 일상 속 따뜻한 빛 아래에서 가장 나다운 빛을 잃지 않도록 곁을 지킵니다.
+          </p>
+        </div>
+
+        <div class="hb-pillar-card sky-tint">
+          <span class="hb-pillar-num">02 / FREEDOM</span>
+          <h3 class="hb-pillar-en">Life is meant to be lived in the sun.</h3>
+          <span class="hb-pillar-sub">인생은 그늘에서만 빛나지 않으니까.</span>
+          <p class="hb-pillar-text">
+            숨이 차도록 달리고 도전하는 순간을 함께하는 자유와 자신감. 끈적임과 백탁 없이 산뜻하게 밀착되어 오직 움직임에만 집중할 수 있습니다.
+          </p>
+        </div>
+
+        <div class="hb-pillar-card">
+          <span class="hb-pillar-num">03 / RESILIENCE</span>
+          <h3 class="hb-pillar-en">Your sun never sets.</h3>
+          <span class="hb-pillar-sub">BUILT FOR EVERY MOVE</span>
+          <p class="hb-pillar-text">
+            멈추고 싶은 날에도 다시 신발 끈을 묶는 스스로의 속도를 응원하는 메시지. 흔들림 없는 자외선 차단으로 당신의 다음 스텝을 지지합니다.
+          </p>
+        </div>
+      </div>
+
+      <!-- HANBYEOL Lifestyle Visuals -->
+      <div class="hb-lifestyle-grid">
+        <div class="media-slot hb-life-1" id="slot-hb-life-1"></div>
+        <div class="media-slot hb-life-2" id="slot-hb-life-2"></div>
+      </div>
+
+      <!-- HANBYEOL Flagship Product -->
+      <div class="hb-product-box" id="hb-flagship">
+        <div class="media-slot hb-product-photo" id="slot-hb-world-sun"></div>
+        <div id="hbProductInfo"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       03. 베리숨(Berrysoom) — 선쉴드 선크림 외 4종 (논산딸기 300ppm)
+  ================================================================== -->
+  <section class="section-berrysoom" id="berrysoom">
+    <div class="container">
+      <!-- Berrysoom Hero -->
+      <div class="bs-hero-grid">
+        <div>
+          <div class="hb-pill-row">
+            <span class="pastel-tag tag-rose">03 · Berrysoom</span>
+            <span class="pastel-tag tag-apricot">Nonsan Strawberry 300ppm</span>
+          </div>
+          <h2 class="bs-title">
+            Romantic vintage,<br>
+            <em>Nonsan berry</em> ritual.
+          </h2>
+          <p class="hb-kr-desc">
+            논산의 맑은 햇살과 농부의 정성이 키운 딸기 추출물 300ppm을 피부에 전합니다. 클래식한 빈티지 감성과 현대적인 로맨틱 무드가 어우러진 베리숨의 데일리 스킨케어.
+          </p>
+          <a href="#bs-flagship" class="btn-buy-large btn-buy-bs">
+            선 쉴드 &amp; 4종 컬렉션 보기 ↓
+          </a>
+        </div>
+
+        <div class="media-slot bs-hero-frame" id="slot-bs-hero"></div>
+      </div>
+
+      <!-- Berrysoom Verbatim Brand History -->
+      <div class="bs-story-wrap">
+        <div class="media-slot bs-story-frame" id="slot-bs-story"></div>
+        <div>
+          <span class="eyebrow" style="color: var(--bs-accent);">Brand History · HANSOL × NONSAN</span>
+          <h3 class="bs-story-heading">논산의 딸기, 세계의 아름다움이 되다.</h3>
+          <div class="bs-story-body">
+            <p>
+              한솔은 농부의 정성과 노력으로 자라난 우리 농산물의 가치가 식품 산업을 넘어 더 오래, 더 넓게 사랑받기를 바라며 뷰티 브랜드 베리숨(Berrysoom)을 탄생시켰습니다.
+            </p>
+            <p>
+              베리숨은 논산 딸기 추출물 300ppm의 화장품 원료로서의 가능성에 주목하여 선쉴드 선크림을 비롯한 4종의 스킨케어 제품을 선보입니다. 클래식한 빈티지 감성과 현대적인 로맨틱 무드를 결합해 일상 속 아름다움을 제안합니다.
+            </p>
+            <p>
+              한솔은 베리숨을 통해 지역 농업과 K-BEAUTY를 연결하고, 대한민국 농산물의 가치를 세계에 알리고자 합니다.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Berrysoom Main Product: SUN Shield -->
+      <div class="bs-spotlight" id="bs-flagship"></div>
+
+      <!-- Berrysoom 4-Item Lineup -->
+      <div class="bs-lineup-header">
+        <div>
+          <span class="eyebrow" style="color: var(--bs-accent);">Berrysoom 4-Step Lineup</span>
+          <h3 class="serif" style="font-size: clamp(1.9rem, 3vw, 2.5rem); margin-top: 8px; line-height: 1.3;">
+            데일리 논산딸기 300ppm 스킨케어 4종
+          </h3>
+        </div>
+        <p style="font-size: 0.9rem; color: var(--text-soft); max-width: 480px; line-height: 1.82;">
+          선 쉴드, 프레시 폼, 시드 톡 크림, 쥬시 핸드크림까지—논산딸기 300ppm의 싱그러움과 촉촉함, 생기라는 하나의 브랜드 스토리로 이어지는 베리숨 라인업입니다.
+        </p>
+      </div>
+
+      <div class="bs-4grid" id="bs4Grid"></div>
+
+      <!-- Berrysoom Group / Set Showcase -->
+      <div class="bs-set-card">
+        <div class="bs-set-header">
+          <span class="eyebrow" style="color: var(--bs-accent);">Complete Set Showcase</span>
+          <h3 class="serif" style="font-size: clamp(1.9rem, 3vw, 2.55rem); line-height: 1.25;">
+            Berrysoom Daily 4-Step Collection
+          </h3>
+          <p style="font-size: 0.92rem; color: var(--text-soft); line-height: 1.85;">
+            햇빛으로부터 피부를 보호하는 선 쉴드(Sun Shield), 산뜻하고 깨끗한 세안을 돕는 프레시 폼(Fresh Foam), 피부에 생기와 보습을 더하는 시드 톡 크림(Seed Tok Cream), 손 피부를 촉촉하고 부드럽게 케어하는 쥬시 핸드크림(Juicy Hand Cream)까지—논산딸기 300ppm의 싱그러움과 촉촉함, 생기라는 하나의 브랜드 스토리로 이어지는 베리숨 라인업입니다.
+          </p>
+        </div>
+
+        <div class="media-slot bs-set-frame" id="slot-bs-set-group"></div>
+
+        <div class="bs-set-footer" id="bsSetFooter"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       Light Pastel Footer
+  ================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo-wrap" id="footerLogoSlot"></div>
+          <p style="font-size: 0.84rem; color: var(--text-soft); max-width: 280px; line-height: 1.82;">
+            액티브 선케어 <strong>한별(HANBYEOL)</strong>과 논산 딸기 스킨케어 <strong>베리숨(Berrysoom)</strong>을 운영하는 라이프스타일 뷰티 기업, 주식회사 한솔.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h5>Navigation</h5>
+          <ul class="footer-links">
+            <li><a href="#hansol">01 한솔 기업소개</a></li>
+            <li><a href="#hanbyeol">02 한별 HANBYEOL</a></li>
+            <li><a href="#berrysoom">03 베리숨 Berrysoom</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Products</h5>
+          <ul class="footer-links">
+            <li><a href="#hb-flagship">스포츠 파워 월드선</a></li>
+            <li><a href="#bs-flagship">베리숨 선 쉴드</a></li>
+            <li><a href="#bs4Grid">프레시 폼 · 시드 톡 크림 · 쥬시 핸드크림</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Customer Care</h5>
+          <ul class="footer-links">
+            <li><a href="tel:010-8432-3151">010-8432-3151</a></li>
+            <li><a href="mailto:hid0824@naver.com">hid0824@naver.com</a></li>
+            <li><button onclick="toggleEditMode()" style="text-align: left; text-decoration: underline;">사진 · 링크 수정하기</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          주식회사 한솔 · 대표자: 백길흠 · 사업자등록번호: 308-81-29953 · TEL: 010-8432-3151 · E-MAIL: hid0824@naver.com<br>
+          소재지: 충남 논산시 대학로 121 건양대 산학협력관 102호
+        </div>
+        <div>© 2026 HANSOL. HANBYEOL &amp; Berrysoom.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Soft Pastel Slide-Over Detail Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+  <aside class="detail-drawer" id="detailDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="eyebrow" id="drawerBrand">Brand</span>
+      <button onclick="closeDrawer()" style="font-size: 0.78rem; color: var(--text-soft);">닫기 ✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-foot" id="drawerFoot"></div>
+  </aside>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* ===============================================================
+       1. Persistent Storage Keys & Embedded Export Defaults
+    =============================================================== */
+    const KEY_IMAGES = 'hansol_pastel_images_v2';
+    const KEY_LINKS = 'hansol_pastel_links_v2';
+    const KEY_EDIT = 'hansol_pastel_edit_v2';
+
+    /* __EMBEDDED_DEFAULTS_START__ */
+    const EMBEDDED_IMAGES = {};
+    const EMBEDDED_LINKS = {};
+    /* __EMBEDDED_DEFAULTS_END__ */
+
+    let savedImages = localStorage.getItem(KEY_IMAGES) !== null
+      ? safeJSON(KEY_IMAGES, {})
+      : Object.assign({}, EMBEDDED_IMAGES);
+
+    let savedLinks = localStorage.getItem(KEY_LINKS) !== null
+      ? safeJSON(KEY_LINKS, {})
+      : Object.assign({}, EMBEDDED_LINKS);
+
+    let isEditing = localStorage.getItem(KEY_EDIT) === 'true';
+    let currentDrawerId = null;
+
+    function safeJSON(k, fallback) {
+      try {
+        const v = localStorage.getItem(k);
+        return v ? JSON.parse(v) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    /* ===============================================================
+       2. Image Slot Definitions (Product Purchase Areas = 3:4 Vertical)
+    =============================================================== */
+    const SLOTS = {
+      'site-logo': { tag: 'BRAND LOGO', label: 'HANSOL 브랜드 로고', hint: '가로형 로고 이미지', tone: 'tone-sage' },
+      'hs-visual': { tag: 'HANSOL STORY', label: '한솔 기업 비주얼 이미지', hint: '권장 비율 16:10 · 클릭하여 업로드', tone: 'tone-sage' },
+      'hb-hero': { tag: 'HANBYEOL HERO', label: '한별 메인 캠페인 배너', hint: '태양·아웃도어·액티브 무드 (4:5)', tone: 'tone-apricot' },
+      'hb-life-1': { tag: '01 · SHINE', label: '한별 라이프스타일 컷 01', hint: '러닝 / 스포츠 일상 (16:10)', tone: 'tone-apricot' },
+      'hb-life-2': { tag: '02 · FREEDOM', label: '한별 라이프스타일 컷 02', hint: '태양 아래 도전의 순간 (16:12)', tone: 'tone-apricot' },
+      'hb-world-sun': { tag: 'HANBYEOL MAIN', label: '스포츠 파워 월드선 제품컷', hint: '세로형 제품 사진 (3:4)', tone: 'tone-apricot' },
+
+      'bs-hero': { tag: 'BERRYSOOM HERO', label: '베리숨 히어로 배너', hint: '자전거 바구니 등 로맨틱 컷 (3:4)', tone: 'tone-rose' },
+      'bs-story': { tag: 'NONSAN STORY', label: '논산 딸기 · 브랜드 히스토리 컷', hint: '딸기 원료·빈티지 무드 (4:5)', tone: 'tone-rose' },
+      'bs-sun-shield': { tag: 'BERRYSOOM MAIN', label: '선 쉴드(SUN Shield) 제품컷', hint: '메인 주력 선크림 (3:4)', tone: 'tone-rose' },
+      'bs-fresh-foam': { tag: 'BERRYSOOM 02', label: '프레시 폼(Fresh FOAM)', hint: '데일리 클렌징 폼 (3:4)', tone: 'tone-rose' },
+      'bs-seed-tok': { tag: 'BERRYSOOM 03', label: '시드 톡 크림(Seed Tok CREAM)', hint: '수분 보습 크림 (3:4)', tone: 'tone-rose' },
+      'bs-hand-cream': { tag: 'BERRYSOOM 04', label: '쥬시 핸드크림(JUICY hand cream)', hint: '보습 핸드크림 (3:4)', tone: 'tone-rose' },
+      'bs-set-group': { tag: '4-STEP SET', label: '베리숨 4종 단체 · 세트 컷', hint: '4종 나란히 배치된 이미지 (16:9.5)', tone: 'tone-rose' }
+    };
+
+    /* ===============================================================
+       3. Product Data (Updated Berrysoom Copy, 300ppm Maintained)
+    =============================================================== */
+    const PRODUCTS = {
+      'hb-world-sun': {
+        id: 'hb-world-sun',
+        brand: '한별 HANBYEOL',
+        buyClass: 'btn-buy-hb',
+        slotId: 'hb-world-sun',
+        step: 'FLAGSHIP ACTIVE SUN CARE',
+        enName: 'SPORTS POWER WORLD SUN',
+        krName: '스포츠 파워 월드선',
+        volume: '50 mL / 1.69 fl. oz.',
+        spec: 'SPF50+ PA++++ · 스웨트프루프',
+        price: '28,000원',
+        shortDesc: '땀과 열기에도 무너지지 않는 백탁 없는 액티브 데일리 선크림',
+        description: '“Own the sun. Own your life.” 야외 러닝, 테니스, 골프, 서핑 등 태양 아래 모든 움직임을 위해 탄생한 한별의 대표 선케어. 강력한 자외선 차단력과 함께 땀에도 눈 시림 없이 가볍게 밀착됩니다.',
+        points: '• SPF50+ PA++++ 강력 자외선 차단 & 워터/스웨트프루프\n• 땀 흘리는 야외 활동에도 눈 시림·백탁 없는 산뜻한 밀착\n• 자외선으로 열 오른 피부를 진정시키는 데일리 쿨링 수분감',
+        usage: '출근길 데일리부터 러닝, 테니스, 골프 등 모든 아웃도어 활동 15분 전 얼굴과 목에 고르게 펴 발라줍니다.',
+        defaultUrl: 'https://smartstore.naver.com/'
+      },
+      'bs-sun-shield': {
+        id: 'bs-sun-shield',
+        brand: '베리숨 Berrysoom',
+        buyClass: 'btn-buy-bs',
+        slotId: 'bs-sun-shield',
+        step: 'MAIN SUN CARE · BERRYSOOM 01',
+        enName: 'Berrysoom SUN Shield',
+        krName: '베리숨 선 쉴드',
+        volume: '50 mL / 1.69 fl. oz.',
+        spec: 'SPF50+ PA++++ · 논산딸기 300ppm 함유',
+        price: '22,000원',
+        shortDesc: '논산딸기 300ppm의 생기와 피부 보호 케어를 결합해 햇빛으로부터 피부를 지켜주는 데일리 선케어',
+        description: '딸기의 생기(Berry)와 피부가 편안하게 숨 쉬는 느낌(Soom)을 담은 베리숨이 햇빛으로부터 피부를 지켜주는 보호막(Sun Shield)을 선사합니다. 논산딸기 300ppm의 생기와 피부 보호 케어를 결합한 데일리 선케어입니다.',
+        points: '• 논산딸기(Fragaria Ananassa) 추출물 300ppm의 생기 케어\n• 햇빛으로부터 피부를 편안하게 지켜주는 Sun Shield 보호막\n• 백탁과 답답함 없이 피부가 숨 쉬는 듯 가벼운 데일리 선케어',
+        usage: '기초 스킨케어 마지막 단계에서 피부 결을 따라 부드럽게 펴 발라 흡수시켜 줍니다.',
+        defaultUrl: 'https://smartstore.naver.com/'
+      },
+      'bs-fresh-foam': {
+        id: 'bs-fresh-foam',
+        brand: '베리숨 Berrysoom',
+        buyClass: 'btn-buy-bs',
+        slotId: 'bs-fresh-foam',
+        step: 'DAILY CLEANSING · BERRYSOOM 02',
+        enName: 'Berrysoom Fresh FOAM',
+        krName: '베리숨 프레시 폼',
+        volume: '120 mL / 4.05 fl. oz.',
+        spec: '산뜻 데일리 클렌징 · 논산딸기 300ppm 함유',
+        price: '18,000원',
+        shortDesc: '논산딸기 300ppm의 상큼한 생기와 상쾌한 거품으로 피부를 깨끗하게 씻어내는 데일리 클렌징 폼',
+        description: '상큼하고 생기 있는 딸기의 느낌과 편안하게 숨 쉬는 피부(Berrysoom)에 산뜻하고 상쾌한 거품(Fresh Foam)을 더했습니다. 논산딸기 300ppm을 담아 피부를 산뜻하고 깨끗하게 씻어내는 데일리 클렌징 폼입니다.',
+        points: '• 논산딸기(Fragaria Ananassa) 추출물 300ppm 함유\n• 산뜻하고 상쾌한 거품(Fresh Foam)으로 말끔한 데일리 세안\n• 세안 후에도 피부가 편안하게 숨 쉬는 듯 촉촉한 마무리',
+        usage: '젖은 손에 적당량을 덜어 충분히 거품을 낸 뒤 얼굴을 부드럽게 마사지하고 미온수로 깨끗이 헹구어 냅니다.',
+        defaultUrl: 'https://smartstore.naver.com/'
+      },
+      'bs-seed-tok': {
+        id: 'bs-seed-tok',
+        brand: '베리숨 Berrysoom',
+        buyClass: 'btn-buy-bs',
+        slotId: 'bs-seed-tok',
+        step: 'MOISTURE & VITALITY · BERRYSOOM 03',
+        enName: 'Berrysoom Seed Tok CREAM',
+        krName: '베리숨 시드 톡 크림',
+        volume: '50 mL / 1.69 fl. oz.',
+        spec: '생기 & 보습 케어 · 논산딸기 300ppm 함유',
+        price: '26,000원',
+        shortDesc: '작은 씨앗의 생명력과 톡 스며드는 산뜻함으로 피부에 생기와 촉촉한 보습 에너지를 전하는 크림',
+        description: '베리숨(Berrysoom)의 생기와 편안함에 작은 씨앗(Seed)에서 시작된 생명력과 가볍게 톡 건드리듯 산뜻하게 스며드는 느낌(Tok)을 담았습니다. 논산딸기 300ppm과 함께 피부에 생기와 촉촉한 보습 에너지를 전하는 크림입니다.',
+        points: '• 논산딸기(Fragaria Ananassa) 추출물 300ppm 함유\n• 작은 씨앗(Seed)의 생명력과 산뜻하게 스며드는 텍스처(Tok)\n• 피부에 생기와 촉촉한 보습 에너지를 전하는 데일리 크림',
+        usage: '세안 후 기초 단계에서 적당량을 덜어 얼굴 전체 또는 건조한 부위에 가볍게 두드리듯 흡수시켜 줍니다.',
+        defaultUrl: 'https://smartstore.naver.com/'
+      },
+      'bs-hand-cream': {
+        id: 'bs-hand-cream',
+        brand: '베리숨 Berrysoom',
+        buyClass: 'btn-buy-bs',
+        slotId: 'bs-hand-cream',
+        step: 'HAND CARE · BERRYSOOM 04',
+        enName: 'Berrysoom JUICY hand cream',
+        krName: '베리숨 쥬시 핸드크림',
+        volume: '40 mL / 1.35 fl. oz.',
+        spec: '싱그러운 보습 · 논산딸기 300ppm 함유',
+        price: '14,000원',
+        shortDesc: '수분감 있고 생기가 넘치는 촉촉함으로 베리처럼 싱그럽고 촉촉한 손 피부를 가꿔주는 핸드크림',
+        description: '싱그러운 베리(Berry)와 편안한 숨(Soom)에 수분감 있고 생기가 넘치는 촉촉함(Juicy)을 더해, 논산딸기 300ppm과 함께 베리처럼 싱그럽고 촉촉한 손 피부를 가꿔주는 핸드크림입니다.',
+        points: '• 논산딸기(Fragaria Ananassa) 추출물 300ppm 함유\n• 수분감 있고 생기가 넘치는 촉촉함(Juicy) 전달\n• 베리처럼 싱그럽고 부드러운 손 피부를 위한 데일리 케어',
+        usage: '손이 건조할 때마다 수시로 손등과 손톱 주변까지 고르게 펴 발라 흡수시켜 줍니다.',
+        defaultUrl: 'https://smartstore.naver.com/'
+      },
+      'bs-daily-set': {
+        id: 'bs-daily-set',
+        brand: '베리숨 Berrysoom',
+        buyClass: 'btn-buy-bs',
+        slotId: 'bs-set-group',
+        step: 'COMPLETE 4-STEP SET',
+        enName: 'Berrysoom Daily 4-Step Collection',
+        krName: '베리숨 논산딸기 300ppm 4종 세트',
+        volume: '선 쉴드 50mL + 프레시 폼 120mL + 시드 톡 크림 50mL + 쥬시 핸드크림 40mL',
+        spec: '논산딸기 300ppm 스킨케어 4종 풀 구성',
+        price: '74,000원',
+        shortDesc: '딸기의 싱그러움과 촉촉함, 생기라는 하나의 브랜드 스토리로 이어지는 베리숨 4종 라인업',
+        description: '햇빛으로부터 피부를 보호하는 선 쉴드(Sun Shield), 산뜻하고 깨끗한 세안을 돕는 프레시 폼(Fresh Foam), 피부에 생기와 보습을 더하는 시드 톡 크림(Seed Tok Cream), 손 피부를 촉촉하고 부드럽게 케어하는 쥬시 핸드크림(Juicy Hand Cream)까지—논산딸기 300ppm의 싱그러움과 촉촉함, 생기라는 하나의 브랜드 스토리로 이어지는 베리숨 라인업입니다.',
+        points: '• 전 제품 논산딸기 추출물 300ppm 함유\n• 선 쉴드 + 프레시 폼 + 시드 톡 크림 + 쥬시 핸드크림 4종 풀 구성\n• 세안부터 보습, 자외선 차단, 핸드 케어까지 하나의 스토리로 완성되는 데일리 루틴',
+        usage: '프레시 폼으로 깨끗하게 세안한 뒤, 시드 톡 크림으로 생기와 보습을 채우고 선 쉴드로 햇빛으로부터 피부를 보호하며 쥬시 핸드크림으로 손 피부까지 촉촉하게 케어하세요.',
+        defaultUrl: 'https://smartstore.naver.com/'
+      }
+    };
+
+    /* ===============================================================
+       4. Uploadable Logo Slots (Header & Footer)
+    =============================================================== */
+    function handleLogoClick(e) {
+      if (isEditing) {
+        e.preventDefault();
+        triggerUpload('site-logo');
+        return;
+      }
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderBrandLogoSlots() {
+      const customLogo = savedImages['site-logo'];
+
+      const makeLogoHTML = (imgClass) => `
+        <a href="#hansol" class="brand-mark" onclick="handleLogoClick(event)" aria-label="HANSOL 최상단으로 이동">
+          ${customLogo
+            ? `<img src="${customLogo}" alt="HANSOL 로고" class="${imgClass}" />`
+            : `<span class="logo-empty-box">
+                 <span class="logo-empty-en">HANSOL</span>
+                 <span class="logo-empty-sub">로고 자리</span>
+               </span>`
+          }
+        </a>
+        <div class="logo-edit-actions">
+          <button type="button" class="btn-logo-chip" onclick="triggerUpload('site-logo')">로고 이미지 업로드</button>
+          ${customLogo ? `<button type="button" class="btn-logo-chip" onclick="removeSlotImage('site-logo')">삭제</button>` : ''}
+        </div>
+      `;
+
+      const headerSlot = document.getElementById('headerLogoSlot');
+      if (headerSlot) headerSlot.innerHTML = makeLogoHTML('header-logo-img');
+
+      const footerSlot = document.getElementById('footerLogoSlot');
+      if (footerSlot) footerSlot.innerHTML = makeLogoHTML('footer-logo-img');
+    }
+
+    /* ===============================================================
+       5. Image Upload & Canvas Compression
+    =============================================================== */
+    function renderMediaSlot(slotId) {
+      const meta = SLOTS[slotId];
+      const imgData = savedImages[slotId];
+
+      return `
+        ${imgData
+          ? `<img src="${imgData}" alt="${meta.label}" />`
+          : `<div class="slot-empty ${meta.tone}" onclick="triggerUpload('${slotId}')">
+               <span class="empty-tag">${meta.tag}</span>
+               <span class="empty-label">${meta.label}</span>
+               <span class="empty-hint">${meta.hint}</span>
+             </div>`
+        }
+        <div class="slot-edit-actions">
+          <button type="button" class="btn-upload-chip" onclick="event.stopPropagation(); triggerUpload('${slotId}')">
+            ${imgData ? '사진 변경' : '사진 올리기'}
+          </button>
+          ${imgData
+            ? `<button type="button" class="btn-remove-chip" onclick="event.stopPropagation(); removeSlotImage('${slotId}')">삭제</button>`
+            : ''
+          }
+        </div>
+      `;
+    }
+
+    function mountStaticSlots() {
+      renderBrandLogoSlots();
+      ['hs-visual', 'hb-hero', 'hb-life-1', 'hb-life-2', 'hb-world-sun', 'bs-hero', 'bs-story', 'bs-set-group'].forEach(id => {
+        const el = document.getElementById(`slot-${id}`);
+        if (el) el.innerHTML = renderMediaSlot(id);
+      });
+      updateSavedPhotoCount();
+    }
+
+    let pendingSlot = null;
+    const fileInput = document.getElementById('hiddenFileInput');
+
+    function triggerUpload(slotId) {
+      pendingSlot = slotId;
+      fileInput.value = '';
+      fileInput.click();
+    }
+
+    fileInput.addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file || !pendingSlot) return;
+
+      try {
+        const isLogo = pendingSlot === 'site-logo';
+        const isSvg = file.type === 'image/svg+xml' || file.name.toLowerCase().endsWith('.svg');
+
+        let dataUrl;
+        if (isSvg) {
+          dataUrl = await readRawDataUrl(file);
+        } else {
+          dataUrl = await compressToDataUrl(file, isLogo ? 900 : 1280, isLogo ? 0.92 : 0.85, isLogo);
+        }
+
+        savedImages[pendingSlot] = dataUrl;
+        localStorage.setItem(KEY_IMAGES, JSON.stringify(savedImages));
+
+        mountStaticSlots();
+        renderDynamicProducts();
+        if (currentDrawerId) openDrawer(currentDrawerId);
+        showToast(`'${SLOTS[pendingSlot].label}' 이미지가 저장되었습니다.`);
+      } catch {
+        showToast('이미지 저장 용량을 초과했거나 파일 처리에 실패했습니다.');
+      }
+      pendingSlot = null;
+    });
+
+    function readRawDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => resolve(reader.result);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function compressToDataUrl(file, maxDim, quality, preservePng = false) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            if (preservePng && (file.type === 'image/png' || file.type === 'image/webp')) {
+              ctx.clearRect(0, 0, width, height);
+              ctx.drawImage(img, 0, 0, width, height);
+              resolve(canvas.toDataURL('image/png'));
+            } else {
+              ctx.fillStyle = '#FCFBF9';
+              ctx.fillRect(0, 0, width, height);
+              ctx.drawImage(img, 0, 0, width, height);
+              resolve(canvas.toDataURL('image/jpeg', quality));
+            }
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function removeSlotImage(slotId) {
+      delete savedImages[slotId];
+      localStorage.setItem(KEY_IMAGES, JSON.stringify(savedImages));
+      mountStaticSlots();
+      renderDynamicProducts();
+      if (currentDrawerId) openDrawer(currentDrawerId);
+      showToast(slotId === 'site-logo' ? '로고 이미지가 삭제되었습니다.' : '이미지가 삭제되었습니다.');
+    }
+
+    function updateSavedPhotoCount() {
+      const el = document.getElementById('savedPhotoCount');
+      if (el) el.textContent = `저장된 사진 ${Object.keys(savedImages).length} / ${Object.keys(SLOTS).length}개`;
+    }
+
+    /* ===============================================================
+       6. Purchase Links & Dynamic Product Rendering
+    =============================================================== */
+    function getLink(id) {
+      return savedLinks[id] || PRODUCTS[id].defaultUrl;
+    }
+
+    function saveLink(id, inputId) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      let url = input.value.trim();
+      if (!url) {
+        delete savedLinks[id];
+        localStorage.setItem(KEY_LINKS, JSON.stringify(savedLinks));
+        renderDynamicProducts();
+        showToast('기본 구매 링크로 초기화되었습니다.');
+        return;
+      }
+      if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+      savedLinks[id] = url;
+      localStorage.setItem(KEY_LINKS, JSON.stringify(savedLinks));
+      renderDynamicProducts();
+      if (currentDrawerId === id) openDrawer(id);
+      showToast('구매 링크가 저장되었습니다.');
+    }
+
+    function renderUrlEditor(id, suffix) {
+      const inputId = `url-${id}-${suffix}`;
+      return `
+        <div class="quiet-url-editor">
+          <label for="${inputId}">구매 링크 URL 설정</label>
+          <div class="quiet-url-row">
+            <input type="url" id="${inputId}" value="${getLink(id)}" placeholder="https://smartstore.naver.com/..." />
+            <button type="button" onclick="saveLink('${id}', '${inputId}')">저장</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDynamicProducts() {
+      // 1) HANBYEOL Main Product
+      const hb = PRODUCTS['hb-world-sun'];
+      document.getElementById('hbProductInfo').innerHTML = `
+        <span class="pastel-tag tag-apricot" style="margin-bottom: 14px;">${hb.step}</span>
+        <h3 class="serif" style="font-size: clamp(1.9rem, 3vw, 2.65rem); line-height: 1.18;">${hb.enName}</h3>
+        <div style="font-size: 0.96rem; color: var(--text-soft); margin: 4px 0 18px;">${hb.krName}</div>
+        <p style="font-size: 0.92rem; color: var(--text-soft); line-height: 1.88;">${hb.description}</p>
+
+        <div class="spec-list">
+          <div class="spec-item"><span>Volume</span><strong>${hb.volume}</strong></div>
+          <div class="spec-item"><span>Feature</span><strong>${hb.spec}</strong></div>
+          <div class="spec-item"><span>Usage</span><strong>${hb.usage}</strong></div>
+          <div class="spec-item"><span>Price</span><strong>${hb.price}</strong></div>
+        </div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="button" class="btn-soft-outline" style="flex: 0 0 auto; padding: 13px 26px;" onclick="openDrawer('${hb.id}')">자세히 보기</button>
+          <a href="${getLink(hb.id)}" target="_blank" rel="noopener noreferrer" class="btn-buy-large btn-buy-hb">구매하기 ↗</a>
+        </div>
+        ${renderUrlEditor(hb.id, 'main')}
+      `;
+
+      // 2) Berrysoom Flagship Spotlight (SUN Shield)
+      const bsMain = PRODUCTS['bs-sun-shield'];
+      document.getElementById('bs-flagship').innerHTML = `
+        <div class="media-slot bs-spotlight-photo" id="slot-bs-sun-shield">
+          ${renderMediaSlot('bs-sun-shield')}
+        </div>
+        <div>
+          <span class="pastel-tag tag-rose" style="margin-bottom: 14px;">Berrysoom Main · 선 쉴드</span>
+          <h3 class="serif" style="font-size: clamp(2rem, 3.2vw, 2.8rem); line-height: 1.15;">${bsMain.enName}</h3>
+          <div style="font-size: 0.96rem; color: var(--text-soft); margin: 4px 0 18px;">${bsMain.krName} · ${bsMain.spec}</div>
+          <p style="font-size: 0.92rem; color: var(--text-soft); line-height: 1.88;">${bsMain.description}</p>
+
+          <div class="spec-list">
+            <div class="spec-item"><span>Volume</span><strong>${bsMain.volume}</strong></div>
+            <div class="spec-item"><span>Key Point</span><strong>논산딸기(Fragaria Ananassa) 300ppm 함유</strong></div>
+            <div class="spec-item"><span>Price</span><strong>${bsMain.price}</strong></div>
+          </div>
+
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" class="btn-soft-outline" style="flex: 0 0 auto; padding: 13px 26px;" onclick="openDrawer('${bsMain.id}')">자세히 보기</button>
+            <a href="${getLink(bsMain.id)}" target="_blank" rel="noopener noreferrer" class="btn-buy-large btn-buy-bs">구매하기 ↗</a>
+          </div>
+          ${renderUrlEditor(bsMain.id, 'spotlight')}
+        </div>
+      `;
+
+      // 3) Berrysoom 4-Item Lineup Grid
+      const bsIds = ['bs-sun-shield', 'bs-fresh-foam', 'bs-seed-tok', 'bs-hand-cream'];
+      document.getElementById('bs4Grid').innerHTML = bsIds.map(id => {
+        const p = PRODUCTS[id];
+        return `
+          <article class="product-card">
+            <div class="media-slot product-card-media">
+              ${renderMediaSlot(p.slotId)}
+            </div>
+            <span class="product-card-step">${p.step}</span>
+            <h4 class="product-card-en">${p.enName}</h4>
+            <div class="product-card-kr">${p.krName}</div>
+            <p class="product-card-desc">${p.description}</p>
+            <div class="product-card-meta">
+              <span class="vol">${p.volume.split('/')[0].trim()}</span>
+              <span class="price">${p.price}</span>
+            </div>
+            <div class="product-actions">
+              <button type="button" class="btn-soft-outline" onclick="openDrawer('${p.id}')">자세히 보기</button>
+              <a href="${getLink(p.id)}" target="_blank" rel="noopener noreferrer" class="btn-buy-pastel btn-buy-bs">구매하기 ↗</a>
+            </div>
+            ${renderUrlEditor(p.id, 'grid')}
+          </article>
+        `;
+      }).join('');
+
+      // 4) Berrysoom Set Footer
+      const setItem = PRODUCTS['bs-daily-set'];
+      document.getElementById('bsSetFooter').innerHTML = `
+        <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+          <button type="button" class="btn-soft-outline" style="flex: 0 0 auto; padding: 13px 28px; background: #FFFFFF;" onclick="openDrawer('${setItem.id}')">세트 구성 보기</button>
+          <a href="${getLink(setItem.id)}" target="_blank" rel="noopener noreferrer" class="btn-buy-large btn-buy-bs" style="background: #FFFFFF;">4종 세트 구매하기 ↗</a>
+        </div>
+        ${renderUrlEditor(setItem.id, 'set')}
+      `;
+    }
+
+    /* ===============================================================
+       7. Product Detail Drawer
+    =============================================================== */
+    function openDrawer(id) {
+      const p = PRODUCTS[id];
+      if (!p) return;
+      currentDrawerId = id;
+
+      document.getElementById('drawerBrand').textContent = p.brand;
+      document.getElementById('drawerBody').innerHTML = `
+        <div class="media-slot drawer-photo">
+          ${renderMediaSlot(p.slotId)}
+        </div>
+        <span class="eyebrow">${p.step}</span>
+        <h3 class="serif" style="font-size: 1.95rem; margin-top: 6px; line-height: 1.25;">${p.enName}</h3>
+        <div style="font-size: 0.92rem; color: var(--text-soft); margin: 4px 0 18px;">${p.krName}</div>
+
+        <div style="display: flex; justify-content: space-between; padding: 14px 0; border-top: 1px solid var(--line-hair); border-bottom: 1px solid var(--line-hair); margin-bottom: 20px;">
+          <span style="font-size: 0.84rem; color: var(--text-soft);">${p.volume}</span>
+          <strong style="font-weight: 500; font-size: 1.08rem;">${p.price}</strong>
+        </div>
+
+        <p style="font-size: 0.9rem; color: var(--text-soft); line-height: 1.88; margin-bottom: 22px;">${p.description}</p>
+
+        <div class="drawer-card-box">
+          <h5>Key Points</h5>
+          <p style="white-space: pre-line;">${p.points}</p>
+        </div>
+
+        <div class="drawer-card-box">
+          <h5>Usage</h5>
+          <p>${p.usage}</p>
+        </div>
+
+        ${renderUrlEditor(p.id, 'drawer')}
+      `;
+
+      document.getElementById('drawerFoot').innerHTML = `
+        <a href="${getLink(p.id)}" target="_blank" rel="noopener noreferrer" class="btn-buy-pastel ${p.buyClass}" style="width: 100%; padding: 15px; font-size: 0.85rem;">
+          공식 스토어에서 구매하기 ↗
+        </a>
+      `;
+
+      document.getElementById('drawerBackdrop').classList.add('open');
+      document.getElementById('detailDrawer').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDrawer() {
+      currentDrawerId = null;
+      document.getElementById('drawerBackdrop').classList.remove('open');
+      document.getElementById('detailDrawer').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    /* ===============================================================
+       8. Export Self-Contained Complete HTML
+    =============================================================== */
+    function exportCompleteHTML() {
+      try {
+        const clone = document.documentElement.cloneNode(true);
+
+        // Reset runtime UI state in exported clone so it opens cleanly in viewing mode
+        const cloneBody = clone.querySelector('body');
+        if (cloneBody) {
+          cloneBody.classList.remove('is-editing');
+          cloneBody.style.overflow = '';
+        }
+
+        const cloneEditBtn = clone.querySelector('#editBtn');
+        if (cloneEditBtn) cloneEditBtn.textContent = '수정하기';
+
+        const cloneBackdrop = clone.querySelector('#drawerBackdrop');
+        if (cloneBackdrop) cloneBackdrop.classList.remove('open');
+
+        const cloneDrawer = clone.querySelector('#detailDrawer');
+        if (cloneDrawer) cloneDrawer.classList.remove('open');
+
+        const cloneToast = clone.querySelector('#toast');
+        if (cloneToast) {
+          cloneToast.classList.remove('show');
+          cloneToast.textContent = '';
+        }
+
+        // Clear dynamically mounted containers so Base64 images aren't duplicated in the DOM
+        ['#headerLogoSlot', '#footerLogoSlot', '#hbProductInfo', '#bs-flagship', '#bs4Grid', '#bsSetFooter', '#drawerBody', '#drawerFoot'].forEach(sel => {
+          const el = clone.querySelector(sel);
+          if (el) el.innerHTML = '';
+        });
+
+        clone.querySelectorAll('[id^="slot-"]').forEach(el => {
+          el.innerHTML = '';
+        });
+
+        // Embed all currently saved images and purchase links into the script defaults
+        const safeImagesJSON = JSON.stringify(savedImages).replace(/<\//g, '<\\/');
+        const safeLinksJSON = JSON.stringify(savedLinks).replace(/<\//g, '<\\/');
+
+        const embeddedBlock =
+          '/* __EMBEDDED_DEFAULTS_START__ */\n' +
+          '    const EMBEDDED_IMAGES = ' + safeImagesJSON + ';\n' +
+          '    const EMBEDDED_LINKS = ' + safeLinksJSON + ';\n' +
+          '    /* __EMBEDDED_DEFAULTS_END__ */';
+
+        const scripts = clone.querySelectorAll('script');
+        const mainScript = scripts[scripts.length - 1];
+        if (mainScript) {
+          mainScript.textContent = mainScript.textContent.replace(
+            /\/\*\s*__EMBEDDED_DEFAULTS_START__\s*\*\/[\s\S]*?\/\*\s*__EMBEDDED_DEFAULTS_END__\s*\*\//,
+            () => embeddedBlock
+          );
+        }
+
+        const fullHTML = '<!DOCTYPE html>\n' + clone.outerHTML;
+        const blob = new Blob([fullHTML], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'hansol-brand-showcase.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+        showToast('모든 사진과 링크가 포함된 완성본 HTML 파일이 다운로드되었습니다.');
+      } catch (err) {
+        console.error(err);
+        showToast('HTML 내보내기 중 오류가 발생했습니다.');
+      }
+    }
+
+    /* ===============================================================
+       9. Edit Mode, Reset & Scroll-Spy Nav
+    =============================================================== */
+    function toggleEditMode() {
+      isEditing = !isEditing;
+      localStorage.setItem(KEY_EDIT, isEditing ? 'true' : 'false');
+      applyEditState();
+      showToast(isEditing ? '수정 모드가 열렸습니다. 로고·사진과 구매 링크를 변경할 수 있습니다.' : '깔끔한 보기 화면으로 전환되었습니다.');
+    }
+
+    function applyEditState() {
+      document.body.classList.toggle('is-editing', isEditing);
+      document.getElementById('editBtn').textContent = isEditing ? '수정 완료' : '수정하기';
+    }
+
+    function resetAllData() {
+      if (!confirm('저장된 모든 사진·로고와 구매 링크를 초기화할까요?')) return;
+      savedImages = {};
+      savedLinks = {};
+      localStorage.setItem(KEY_IMAGES, '{}');
+      localStorage.setItem(KEY_LINKS, '{}');
+      mountStaticSlots();
+      renderDynamicProducts();
+      if (currentDrawerId) openDrawer(currentDrawerId);
+      showToast('모든 이미지·로고와 링크가 초기화되었습니다.');
+    }
+
+    const sections = ['hansol', 'hanbyeol', 'berrysoom'];
+    function updateActiveNav() {
+      const scrollY = window.scrollY + 140;
+      let activeId = 'hansol';
+      for (const id of sections) {
+        const sec = document.getElementById(id);
+        if (sec && sec.offsetTop <= scrollY) {
+          activeId = id;
+        }
+      }
+      document.querySelectorAll('.nav-item').forEach(link => {
+        link.classList.toggle('active', link.dataset.target === activeId);
+      });
+    }
+
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeDrawer();
+    });
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    /* ===============================================================
+       Initialize
+    =============================================================== */
+    applyEditState();
+    mountStaticSlots();
+    renderDynamicProducts();
+    updateActiveNav();
+  </script>
+</body>
+</html>

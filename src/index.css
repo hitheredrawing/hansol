@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+:root {
+  --bg-base: #FCFBF9;
+  --text-main: #2E2B29;
+  --text-soft: #6E6862;
+  --text-light: #8E8780;
+  --line-hair: #EAE5DF;
+
+  --hs-bg: #F6F8F4;
+  --hs-tint: #EDF1EA;
+  --hs-accent: #5C6F57;
+
+  --hb-bg: #FFF9F4;
+  --hb-peach: #FDEFE5;
+  --hb-sky: #EEF5FA;
+  --hb-accent: #B8603B;
+  --hb-sky-text: #4A6A84;
+
+  --bs-bg: #FDF7F8;
+  --bs-rose: #FAECEE;
+  --bs-peach: #FDF3EC;
+  --bs-accent: #A55863;
+
+  --font-kr: 'Pretendard', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-en: 'Plus Jakarta Sans', 'Pretendard', sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-base);
+    color: var(--text-main);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    font-family: var(--font-kr);
+    font-weight: 400;
+    line-height: 1.78;
+    letter-spacing: -0.015em;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    overflow-x: clip;
+    background-color: var(--bg-base);
+    color: var(--text-main);
+  }
+
+  [id] {
+    scroll-margin-top: 88px;
+  }
+}
+
+.font-serif-display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.font-en {
+  font-family: var(--font-en);
+}
+
+.text-balance-safe {
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

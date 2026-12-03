@@ -1,0 +1,6 @@
+{
+  "name": "HANSOL — HANBYEOL & Berrysoom",
+  "description": "2009년부터 이어온 진심과 기술, 사람을 향한 뷰티 기업 (주)한솔의 공식 브랜드 쇼케이스. 액티브 선케어 '한별(HANBYEOL)'과 논산 딸기 스킨케어 '베리숨(Berrysoom)'을 소개합니다.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
